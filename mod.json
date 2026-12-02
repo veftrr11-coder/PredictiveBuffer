@@ -3,11 +3,11 @@
 	"gd": {
 		"win": "2.2091"
 	},
-	"version": "v2.0.0",
+	"version": "v2.1.0",
 	"id": "ai.predictivebuffer",
 	"name": "Predictive Input Buffer",
 	"developer": "lilWC",
-	"description": "Trajectory-based 1-2 frame press and wave release input buffer.",
+	"description": "Trajectory-based 1-2 frame press and release input buffer for every gamemode.",
 	"settings": {
 		"enabled": {
 			"type": "bool",
@@ -22,16 +22,79 @@
 			"default": 1,
 			"min": 1,
 			"max": 2,
-			"control": { "slider": true }
+			"control": {
+				"slider": true
+			}
 		},
 		"lookahead": {
 			"type": "int",
-			"name": "Lookahead (ticks)",
-			"description": "How many physics ticks past the buffered input are checked for collisions.",
-			"default": 4,
+			"name": "Lookahead: wave & ship (ticks)",
+			"description": "How many physics ticks (240 per second) past the input are checked in wave and ship.",
+			"default": 6,
 			"min": 1,
-			"max": 12,
-			"control": { "slider": true }
+			"max": 60,
+			"control": {
+				"slider": true
+			}
+		},
+		"lookahead-arc": {
+			"type": "int",
+			"name": "Lookahead: other modes (ticks)",
+			"description": "How many physics ticks are checked for cube, ball, UFO, robot, spider and swing. These need longer because a click starts a whole arc.",
+			"default": 90,
+			"min": 10,
+			"max": 240,
+			"control": {
+				"slider": true
+			}
+		},
+		"mode-cube": {
+			"type": "bool",
+			"name": "Buffer in Cube",
+			"description": "Use the buffer while playing Cube.",
+			"default": true
+		},
+		"mode-ship": {
+			"type": "bool",
+			"name": "Buffer in Ship",
+			"description": "Use the buffer while playing Ship.",
+			"default": true
+		},
+		"mode-ball": {
+			"type": "bool",
+			"name": "Buffer in Ball",
+			"description": "Use the buffer while playing Ball.",
+			"default": true
+		},
+		"mode-ufo": {
+			"type": "bool",
+			"name": "Buffer in UFO",
+			"description": "Use the buffer while playing UFO.",
+			"default": true
+		},
+		"mode-wave": {
+			"type": "bool",
+			"name": "Buffer in Wave",
+			"description": "Use the buffer while playing Wave.",
+			"default": true
+		},
+		"mode-robot": {
+			"type": "bool",
+			"name": "Buffer in Robot",
+			"description": "Use the buffer while playing Robot.",
+			"default": true
+		},
+		"mode-spider": {
+			"type": "bool",
+			"name": "Buffer in Spider",
+			"description": "Use the buffer while playing Spider.",
+			"default": true
+		},
+		"mode-swing": {
+			"type": "bool",
+			"name": "Buffer in Swing",
+			"description": "Use the buffer while playing Swing.",
+			"default": true
 		},
 		"log-delays": {
 			"type": "bool",
