@@ -107,7 +107,7 @@ class $modify(PBLayer, GJBaseGameLayer) {
         GJBaseGameLayer::handleButton(down, button, isPlayer1);
     }
 
-    void processCommands(float dt) {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         auto f = m_fields.self();
         if (!f->pending.empty()) {
             std::vector<Pending> ready;
@@ -122,7 +122,7 @@ class $modify(PBLayer, GJBaseGameLayer) {
             for (auto& p : ready) GJBaseGameLayer::handleButton(p.down, p.button, p.isPlayer1);
             f->replaying = false;
         }
-        GJBaseGameLayer::processCommands(dt);
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
     }
 };
 
